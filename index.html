@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e3e2c4">
+<title>Winter Sea Fishing · Grain</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grain.css">
+</head>
+<body class="opening">
+<div id="cover" role="region" aria-label="겨울 바다낚시 시작 화면">
+  <canvas aria-hidden="true"></canvas>
+  <div class="openingCopy">
+    <h1 class="openingTitle" lang="en" aria-label="winter sea fishing">winter sea fishing</h1>
+    <button class="startNow" lang="en" aria-label="start" type="button">start →</button>
+  </div>
+  <button type="button" aria-label="물결 일시 정지" class="coverMotion"></button>
+</div>
+<a class="skip" href="#main">본문으로 이동</a>
+<header inert><nav aria-label="주요 메뉴" class="glass"></nav></header>
+<main inert id="main" tabindex="-1"></main>
+<dialog aria-labelledby="popupTitle" class="glass"><form method="dialog"><button aria-label="닫기">×</button></form><article></article></dialog>
+<script src="app.js"></script>
+</body></html>
