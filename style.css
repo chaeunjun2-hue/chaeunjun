@@ -269,7 +269,10 @@ dialog .legal,dialog small{font-size:14px;opacity:.85}
  .sky{background:linear-gradient(var(--paper) 67%,#679ca0 87%,transparent)}
  .intro .story:before{inset:-55px -20vw;background:linear-gradient(transparent,#98c8c3ef 18% 84%,transparent)}
  .waves{height:100%;bottom:0}.waves img{width:159%;left:-55%}
- .waves .swell{width:105%;left:11%;top:auto;bottom:14vw}.waves .fill{top:auto;bottom:-3%}.waves .foam{top:auto;bottom:-1%}
+ .waves .swell{width:105%;left:11%;top:auto;bottom:14vw}
+ .waves .fill,.waves .foam{top:auto;bottom:-1%}
+ /* The 1080px fill has 142px more padding below the same contour as the 813px halftone. */
+ .waves .fill{transform:translateY(calc(100% * 142 / 1080))}
  .heroTitle{width:76%;left:7%;top:auto;bottom:87vw}.heroTitle img:first-child{margin-bottom:5%}
  .sun{top:auto;left:7%;bottom:112vw;width:19vw}
  .dive{width:17%;left:41.5%;top:auto;bottom:23vw}
