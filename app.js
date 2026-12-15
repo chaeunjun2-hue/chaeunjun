@@ -277,7 +277,12 @@ function render(){
  main.innerHTML=[home,tidePage,fishPage,methodPage,checklist][current]()
  navigation()
  main.dataset.arrive=''
- if(current===1){seaMotion=tidalPool();changePhase(phase)}
+ if(current===1){
+   lastWidth=innerWidth
+   fitTideLayout()
+   seaMotion=tidalPool()
+   changePhase(phase)
+ }
  if(current===2)loadFish()
  if(current===3)showMethod(method)
  if(current===4)drawCheck()
@@ -332,7 +337,20 @@ document.addEventListener('change',e=>{
 document.addEventListener('visibilitychange',()=>document.querySelectorAll('video').forEach(play))
 function motionPreference(e){paused=e.matches;updateMotion();queue()}
 let lastWidth=innerWidth
-function handleResize(){if(current===2&&lastWidth!==innerWidth)loadFish();lastWidth=innerWidth;queue()}
+// Mobile browser bars change the viewport height mid-scroll. Only refit on entry or a width change.
+function fitTideLayout(){
+ const page=$('.tides')
+ page.classList.toggle('compact',innerHeight<=745)
+ page.style.setProperty('--tide-height',innerHeight+'px')
+}
+function handleResize(){
+ if(lastWidth!==innerWidth){
+   lastWidth=innerWidth
+   if(current===1)fitTideLayout()
+   if(current===2)loadFish()
+ }
+ queue()
+}
 if('scrollRestoration'in history)history.scrollRestoration='manual'
 // Both surfaces keep their phase as the distance changes, even on quick input.
 let seaMotion=null
